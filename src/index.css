@@ -1,0 +1,173 @@
+/* Importar tipografía elegante */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap');
+
+/* Reset básico y estilos del body */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8eefc, #e1f7fa, #fff9e6);
+  font-family: 'Rubik', sans-serif;
+  display: flex; /* Centra el contenedor principal */
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* ======================================================= */
+/* ESTA ES LA CLASE MÁS IMPORTANTE PARA SEPARAR TODO      */
+/* ======================================================= */
+.app-container {
+  display: flex;
+  flex-direction: column; /* Pone un elemento debajo del otro */
+  align-items: center;
+  gap: 2rem; /* ¡Esta es la propiedad mágica que crea el espacio! */
+  width: 100%;
+}
+
+
+/* ========================================= */
+/* ESTILOS PARA EL CONTENEDOR "PAR O IMPAR"  */
+/* ========================================= */
+.par-container {
+  position: relative;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 2rem 1.5rem;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255,255,255,0.8);
+}
+
+.par-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #4a336f;
+  margin-bottom: 1.5rem;
+}
+
+.par-input {
+  width: 100%;
+  padding: 0.9em 1em;
+  font-size: 1.1rem;
+  border-radius: 14px;
+  border: 2px solid #d0bef8;
+  background-color: rgba(255,255,255,0.9);
+  color: #3b2a58;
+  outline: none;
+}
+
+
+/* ========================================= */
+/* ESTILOS OPTIMIZADOS SOLO PARA CRONÓMETRO  */
+/* ========================================= */
+.crono-container {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 1.5rem;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255,255,255,0.8);
+}
+
+.crono-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4a336f;
+  margin-bottom: 1rem;
+}
+
+.crono-tiempo {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #3b2a58;
+  margin-bottom: 1.5rem;
+}
+
+.crono-botones {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.crono-button {
+  padding: 0.6em 1.4em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(45deg, #ff9ae2, #b68eff);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.crono-button:hover {
+  transform: scale(1.05);
+}
+
+.crono-button:disabled {
+  background: #d8c8f5;
+  cursor: not-allowed;
+  transform: scale(1);
+}
+
+/* ========================================= */
+/* ESTILOS PARA EL CONTENEDOR DE POKÉMONS    */
+/* ========================================= */
+.pokemon-container {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 2rem 1.5rem;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.pokemon-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #4a336f;
+    margin-bottom: 1.5rem;
+}
+
+.pokemon-list {
+    list-style: none; /* Elimina los puntos predeterminados */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* Espacio entre cada nombre */
+}
+
+.pokemon-list li {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #3b2a58;
+    transition: background-color 0.2s ease;
+}
+
+.pokemon-list li:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.pokemon-loading,
+.pokemon-error {
+    font-size: 1.2rem;
+    color: #4a336f;
+    font-weight: 500;
+}
