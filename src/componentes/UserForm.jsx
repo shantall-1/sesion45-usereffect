@@ -12,7 +12,7 @@ function UserForm() {
 
   // --- EFECTOS ---
 
-  // Cargar usuarios desde localStorage cuando el componente se monta por primera vez.
+  // 1. Cargar usuarios desde localStorage cuando el componente se monta por primera vez.
   useEffect(() => {
     const storedUsers = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY));
     if (storedUsers) {
@@ -20,7 +20,7 @@ function UserForm() {
     }
   }, []); // El array vacío [] asegura que esto se ejecute solo una vez.
 
-  // Guardar usuarios en localStorage cada vez que el estado 'users' cambie.
+  // 2. Guardar usuarios en localStorage cada vez que el estado 'users' cambie.
   useEffect(() => {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(users));
   }, [users]); // Este efecto se ejecuta cada vez que 'users' es modificado.
@@ -29,24 +29,17 @@ function UserForm() {
 
   // Maneja el envío del formulario.
   const handleSubmit = (e) => {
-    e.preventDefault(); // Evita que la página se recargue.
-
-    // Validación simple: no añadir nombres vacíos.
+    e.preventDefault(); 
     if (!name.trim()) {
       alert('Por favor, ingresa un nombre de usuario.');
       return;
     }
-
-    // Añade el nuevo nombre a la lista de usuarios.
     setUsers([...users, name]);
-    
-    // Limpia el campo del formulario después de añadir.
     setName(''); 
   };
 
   // Maneja la eliminación de un usuario.
   const handleDelete = (userToDelete) => {
-    // Filtra la lista, manteniendo todos los usuarios excepto el que se va a eliminar.
     const updatedUsers = users.filter(user => user !== userToDelete);
     setUsers(updatedUsers);
   };
